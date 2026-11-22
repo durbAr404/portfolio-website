@@ -1,0 +1,211 @@
+/*
+ * Motion styles. Hidden "before" states apply only under .motion-ready, which the head script
+ * adds before first paint (and removes after 3s if the runtime never starts), so content can
+ * never get stuck invisible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page content settles in on every navigation */
+  .page {
+    animation: page-in 600ms var(--ease) backwards;
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  .motion-ready [data-reveal] {
+    transition:
+      opacity 900ms var(--ease),
+      transform 1000ms var(--ease);
+    transition-delay: calc(var(--d, 0) * 100ms);
+  }
+
+  .motion-ready [data-reveal="up"]:not([data-in-view]) {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  .motion-ready [data-reveal="scale"]:not([data-in-view]) {
+    opacity: 0;
+    transform: scale(0.94) translateY(24px);
+  }
+
+  .motion-ready [data-reveal="stagger"] {
+    transition: none;
+  }
+  .motion-ready [data-reveal="stagger"] > * {
+    transition:
+      opacity 700ms var(--ease),
+      transform 800ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms + var(--d, 0) * 100ms);
+  }
+  .motion-ready [data-reveal="stagger"]:not([data-in-view]) > * {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* Until the runtime has split a heading into words, keep it hidden so it
+     doesn't flash in full and then disappear before animating */
+  .motion-ready [data-reveal="words"]:not([data-split]) {
+    opacity: 0;
+  }
+
+  /* Words rise out of masks; italics keep their style */
+  .motion-ready [data-reveal="words"] {
+    transition: none;
+  }
+  .w-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .w {
+    display: inline-block;
+  }
+  .motion-ready [data-reveal="words"] .w {
+    transition: transform 1100ms var(--ease);
+    transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0) * 100ms);
+  }
+  .motion-ready [data-reveal="words"]:not([data-in-view]) .w {
+    transform: translateY(110%);
+  }
+}
+
+/* ---------- Project curtain ----------
+ * Featured project cards on the homepage: each time one scrolls into view, a red
+ * panel sweeps across it from the left and slides away to the right, revealing
+ * the card. Replays whenever the card re-enters the viewport.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-reveal="curtain"] {
+    transition: none;
+  }
+  .motion-ready [data-reveal="curtain"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  .motion-ready [data-reveal="curtain"] > * {
+    transition: opacity 250ms var(--ease) 450ms;
+  }
+  .motion-ready [data-reveal="curtain"]:not([data-in-view]) > * {
+    opacity: 0;
+    transition: none;
+  }
+  .motion-ready [data-reveal="curtain"][data-in-view]::after {
+    animation: card-curtain 1050ms var(--ease-in-out) both;
+  }
+  @keyframes card-curtain {
+    0% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    45% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    55% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    100% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+  }
+}
+
+/* ---------- Page transition: a charcoal panel with the next page's name ---------- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  background: var(--char);
+  color: var(--on-char);
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(-101%);
+}
+
+.curtain-title {
+  position: relative;
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  font-stretch: var(--wider);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.curtain-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.25em;
+  width: 100%;
+  height: 4px;
+  background: var(--red);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-curtain] .curtain {
+    visibility: visible;
+    animation: curtain 1100ms var(--ease-in-out) both;
+  }
+  [data-curtain] .curtain-title {
+    animation: curtain-title 1100ms var(--ease) both;
+  }
+  [data-curtain] .curtain-title::after {
+    animation: curtain-rule 1100ms var(--ease-in-out) both;
+  }
+  @keyframes curtain {
+    0%,
+    40% {
+      transform: none;
+    }
+    100% {
+      transform: translateY(-101%);
+    }
+  }
+  @keyframes curtain-title {
+    0% {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    18%,
+    45% {
+      opacity: 1;
+      transform: none;
+    }
+    75%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes curtain-rule {
+    0% {
+      transform: scaleX(0);
+    }
+    40%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}

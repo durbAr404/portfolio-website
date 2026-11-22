@@ -1,0 +1,139 @@
+/*
+ * Design tokens — charcoal, shades of white, shades of red.
+ * Components use semantic tokens only; the dark theme is just different values.
+ */
+:root {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Archivo width axis: expanded for display, normal for reading */
+  --wide: 118%;
+  --wider: 125%;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-lg: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
+  --fs-xl: clamp(1.65rem, 1.3rem + 1.6vw, 2.5rem);
+  --fs-2xl: clamp(2.2rem, 1.5rem + 3.2vw, 4.25rem);
+  --fs-hero: clamp(2.5rem, 1rem + 4.4vw, 5.25rem);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  --r: 2px;
+  --content: 80rem;
+  --measure: 40rem;
+  --pad: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --header: 4.25rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.18, 1);
+  --t-fast: 160ms;
+  --t-base: 320ms;
+  --t-slow: 700ms;
+}
+
+/*
+ * Light — warm greige paper, charcoal ink, signal red.
+ * On --bg: ink 13.9:1 · body 9.2:1 · muted 5.3:1 · red-text 5.4:1 · white on red 5:1
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8e5e0;
+  --bg-2: #dcd7d0;
+  --surface: #f1eeea;
+  --ink: #1c1d1f;
+  --body: #3a3b3e;
+  --muted: #5e5d5b;
+  --line: #cfc9c1;
+  --line-strong: rgb(28 29 31 / 0.82);
+
+  --red: #e10600;
+  --red-deep: #b80500;
+  --red-text: #b80500;
+  --red-bright: #ff4a3f;
+  --red-tint: rgb(225 6 0 / 0.08);
+  --on-red: #ffffff;
+
+  /* Badge: grey chip */
+  --badge-bg: #dcd7d0;
+  --badge-text: #1c1d1f;
+
+  /* Resume button: dark in light mode */
+  --resume-bg: #1c1d1f;
+  --resume-text: #ffffff;
+
+  /* 3D background field */
+  --field-dot: 28 29 31;
+  --star-dot: 28 29 31;
+  --field-hi: 225 6 0;
+  --field-red: #e10600;
+
+  /* Charcoal blocks (box, terminal, footer) */
+  --char: #1c1d1f;
+  --char-2: #26272a;
+  --on-char: #ece8e1;
+  --on-char-muted: #a9a59e;
+  --char-line: rgb(236 232 225 / 0.13);
+
+  --success: #2e7d4f;
+  --error: #b4234a;
+  --selection: rgb(225 6 0 / 0.16);
+}
+
+/*
+ * Dark — near-black, warm off-white text, brighter red that glows.
+ * On --bg: ink 14.6:1 · body 9.6:1 · muted 5.3:1 · red-text 6.1:1
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111213;
+  --bg-2: #1a1b1d;
+  --surface: #1f2022;
+  --ink: #e2ddd5;
+  --body: #b9b5ae;
+  --muted: #8f8c87;
+  --line: #34353a;
+  --line-strong: rgb(226 221 213 / 0.7);
+
+  --red: #e10600;
+  --red-deep: #f21409;
+  --red-text: #ff4a3f;
+  --red-bright: #ff4a3f;
+  --red-tint: rgb(255 74 63 / 0.12);
+  --on-red: #ffffff;
+
+  /* Badge: charcoal chip */
+  --badge-bg: #1f2022;
+  --badge-text: #ffffff;
+
+  /* Resume button: white in dark mode */
+  --resume-bg: #ffffff;
+  --resume-text: #111213;
+
+  --field-dot: 255 74 63;
+  --star-dot: 226 221 213;
+  --field-hi: 255 255 255;
+  --field-red: #ff4a3f;
+
+  --char: #0a0a0b;
+  --char-2: #1a1b1d;
+  --on-char: #e2ddd5;
+  --on-char-muted: #9d9993;
+  --char-line: rgb(226 221 213 / 0.1);
+
+  --success: #4cc38a;
+  --error: #ff5c7a;
+  --selection: rgb(255 74 63 / 0.3);
+}
