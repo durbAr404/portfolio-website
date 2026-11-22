@@ -1,0 +1,203 @@
+/* Experience page: role list, dates column and bullet styling. */
+
+.list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: var(--s-3) var(--s-6);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--s-4) * -1);
+  top: var(--s-6);
+  bottom: var(--s-6);
+  width: 3px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 450ms var(--ease-in-out);
+}
+
+.entry:hover::before {
+  transform: scaleY(1);
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  align-content: start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.period {
+  color: var(--red-text);
+}
+
+.nature {
+  color: var(--muted);
+}
+
+.what {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+.what h3 {
+  font-size: var(--fs-lg);
+}
+
+.org {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.summary {
+  max-width: 62ch;
+  color: var(--body);
+}
+
+.points {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: 1.1em;
+  list-style: square;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.points li::marker {
+  color: var(--red-text);
+}
+
+.compact {
+  padding-block: var(--s-5);
+}
+
+.compact .points {
+  padding-left: 0;
+  list-style: none;
+}
+
+.compact h3 {
+  font-size: var(--fs-md);
+}
+
+@media (min-width: 56rem) {
+  .entry {
+    grid-template-columns: 12rem 1fr;
+  }
+  .when {
+    flex-direction: column;
+  }
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.jumpLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    background-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+}
+
+.jumpLink span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--red-text);
+  transition: color var(--t-base) var(--ease);
+}
+
+.jumpLink:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.jumpLink:hover span {
+  color: var(--red-bright);
+}
+
+.groupTitle {
+  font-size: var(--fs-xl);
+  scroll-margin-top: calc(var(--header) + var(--s-6));
+}
+
+.intro {
+  margin-bottom: var(--s-5);
+}
+
+.roles {
+  display: grid;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: 44rem;
+  margin-block: var(--s-1);
+}
+
+.role {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--red);
+}
+
+.roleHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-4);
+}
+
+.roleHead h4 {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-stretch: 100%;
+}
+
+.rolePeriod {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.rolePoints {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: 1.1em;
+  list-style: square;
+  font-size: var(--fs-sm);
+  color: var(--body);
+}
+
+.rolePoints li::marker {
+  color: var(--red);
+}

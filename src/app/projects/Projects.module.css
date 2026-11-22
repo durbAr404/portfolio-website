@@ -1,0 +1,6 @@
+/* Projects page grid. */
+
+.list {
+  border-top: 1px solid var(--line-strong);
+  margin-top: var(--s-7);
+}

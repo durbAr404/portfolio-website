@@ -1,0 +1,213 @@
+/* ---------- Story ---------- */
+.story {
+  max-width: 62ch;
+  color: var(--body);
+}
+
+.storyLead {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  font-stretch: 106%;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+/* ---------- What I bring ---------- */
+.bring {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 48rem) {
+  .bring {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--s-6);
+  }
+}
+
+.bringItem {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-content: start;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.bringNum {
+  grid-row: span 2;
+  padding-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--red-text);
+}
+
+.bringItem h3 {
+  font-size: var(--fs-lg);
+}
+
+.bringItem p {
+  color: var(--body);
+}
+
+/* ---------- Beyond the screen ---------- */
+.life {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 48rem) {
+  .life {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--s-6);
+  }
+}
+
+.lifeItem {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.lifeItem h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--fs-md);
+}
+
+.lifeItem h3::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+}
+
+.lifeItem p {
+  padding-left: calc(7px + var(--s-3));
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.langs {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.smallHead {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.langList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.langList li {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Learning ---------- */
+.learn {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+  counter-reset: learn;
+}
+
+@media (min-width: 48rem) {
+  .learn {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--s-6);
+  }
+}
+
+.learnItem {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-content: start;
+  gap: var(--s-1) var(--s-2);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.learnItem::before {
+  counter-increment: learn;
+  content: counter(learn, decimal-leading-zero);
+  grid-row: span 2;
+  padding-top: 0.25em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--red-text);
+}
+
+.learnItem h3 {
+  font-size: var(--fs-md);
+}
+
+.learnItem p {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ---------- Education ---------- */
+.edu {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(var(--s-5), 3vw, var(--s-6));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.eduDegree {
+  font-size: var(--fs-lg);
+}
+
+.eduMeta {
+  margin-top: var(--s-1);
+  color: var(--muted);
+}
+
+.eduFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-7);
+}
+
+.eduFacts dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eduFacts dd {
+  margin-top: var(--s-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Keep exploring: buttons don't move, only the fill animates ---------- */
+.actions :global(.btn) svg,
+.actions :global(.btn:hover) svg {
+  transform: none;
+}

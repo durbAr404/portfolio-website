@@ -1,0 +1,26 @@
+/* Technical Focus page, including the big red area count. */
+
+.body {
+  padding-top: var(--s-6);
+  padding-bottom: var(--section);
+}
+
+/* Header: big red count beside the description */
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  max-width: 44rem;
+  font-size: var(--fs-md);
+  color: var(--body);
+}
+
+.countNum {
+  flex: none;
+  font-size: clamp(3.5rem, 2rem + 5vw, 6rem);
+  font-weight: 650;
+  font-stretch: var(--wide);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--red-text);
+}

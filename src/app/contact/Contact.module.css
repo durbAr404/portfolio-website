@@ -1,0 +1,158 @@
+/* Contact page layout. */
+
+.layout {
+  display: grid;
+  gap: var(--s-6);
+  padding-top: var(--s-7);
+  padding-bottom: var(--section);
+}
+
+.aside {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+}
+
+.card,
+.formCard {
+  padding: clamp(var(--s-5), 3vw, var(--s-6));
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.formCard {
+  border-top: 3px solid var(--red);
+}
+
+.cardTitle {
+  margin-bottom: var(--s-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.channels {
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* Each channel is a row; on hover a red bar grows on the left and the arrow lifts */
+.channel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color var(--t-base) var(--ease),
+    background-color var(--t-base) var(--ease);
+}
+
+.channel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--red);
+  transform: scaleY(0);
+  transition: transform 400ms var(--ease-in-out);
+}
+
+.channel:hover {
+  border-color: var(--line-strong);
+}
+
+.channel:hover::before {
+  transform: scaleY(1);
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r);
+  background: var(--bg-2);
+  color: var(--ink);
+  transition:
+    background-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease);
+}
+
+.channel:hover .channelIcon {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.channelText {
+  display: grid;
+  min-width: 0;
+}
+
+.channelLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.channelValue {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.channelArrow {
+  color: var(--muted);
+  transition:
+    transform var(--t-base) var(--ease),
+    color var(--t-base) var(--ease);
+}
+
+.channel:hover .channelArrow {
+  transform: translate(3px, -3px);
+  color: var(--red-text);
+}
+
+.reasons {
+  display: grid;
+  gap: var(--s-3);
+  font-size: var(--fs-sm);
+}
+
+.reasons li {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.reasons li::before {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--red-text);
+}
+
+.formCol {
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--s-7);
+  }
+}
