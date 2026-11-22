@@ -488,8 +488,19 @@ export function scrollSpy(root: ParentNode = document) {
 /* ------------------------------------------------------------------ */
 
 /** Visibility of each layer (1 = medium). */
-const RIBBON_STRENGTH = 0.7; // subtle
+const RIBBON_STRENGTH = 0.45; // how visible the signal lines are (0.7 = original)
+
+/* Signal waveform settings (originals in brackets) */
+const LINES = 3; // number of lines (7)
+const PACKETS = 0; 
+const WAVE_SPEED = 0.0005; // how fast the waves move (0.0011)
+const WAVE_HEIGHT = 0.03; // how tall the waves are (0.045)
+const PACKET_SPEED = 0.00005; // how fast the red dots travel (0.00008)
+const MOUSE_FOLLOW = 0; // how much the lines bend toward the mouse (3)
 const WARP_STRENGTH = 1.4; // strong
+
+/** Star field and click-to-warp. Set to true to bring them back. */
+const SHOW_STARS = false;
 
 /** Clicks on these never trigger a warp jump. */
 const NO_WARP =
@@ -519,7 +530,6 @@ export function bgField(canvas: HTMLCanvasElement) {
   type RibbonPacket = { l: number; x: number; v: number };
   let stars: Star[] = [];
   let ribbonPackets: RibbonPacket[] = [];
-  const LINES = 7;
 
   const rand = (a: number, b: number) => a + Math.random() * (b - a);
   const rgba = (rgb: string, a: number) =>
@@ -534,13 +544,13 @@ export function bgField(canvas: HTMLCanvasElement) {
 
   const build = () => {
     const small = w < 720;
-    stars = Array.from({ length: small ? 120 : 240 }, () => ({
+    stars = Array.from({ length: SHOW_STARS ? (small ? 120 : 240) : 0 }, () => ({
       x: rand(-1, 1),
       y: rand(-1, 1),
       z: rand(0.15, 1),
     }));
-    ribbonPackets = Array.from({ length: small ? 4 : 6 }, (_, i) => ({
-      l: [0, 2, 3, 3, 4, 6][i % 6]!,
+    ribbonPackets = Array.from({ length: small ? Math.min(1, PACKETS) : PACKETS }, (_, i) => ({
+      l: (i * 2) % LINES,
       x: Math.random(),
       v: 0.7 + Math.random() * 0.6,
     }));
@@ -616,23 +626,24 @@ export function bgField(canvas: HTMLCanvasElement) {
     const tt = reduce ? 0 : t;
     const yAt = (l: number, x: number): [number, number] => {
       const f = 1 / (1 + (l / (LINES - 1)) * 1.2);
-      const ph = tt * 0.0011 + l * 0.6;
+      const ph = tt * WAVE_SPEED + l * 0.6;
       return [
         x * w,
         wc +
-          (l - 3) * h * 0.012 * f +
+          (l - (LINES - 1) / 2) * h * 0.012 * f +
           (Math.sin(x * 7 + ph) * 0.6 +
             Math.sin(x * 13 - ph * 1.3) * 0.25 +
-            Math.sin(x * 3 + tt * 0.0004 + mx * 3) * 0.45) *
+            Math.sin(x * 3 + tt * 0.0004 + mx * MOUSE_FOLLOW) * 0.45) *
             h *
-            0.045 *
+            WAVE_HEIGHT *
             f,
       ];
     };
     for (let l = LINES - 1; l >= 0; l--) {
-      ctx.lineWidth = l === 3 ? 2.2 : 1.2;
+      const mid = l === Math.floor(LINES / 2); // the highlighted middle line
+      ctx.lineWidth = mid ? 2.2 : 1.2;
       ctx.strokeStyle =
-        l === 3
+        mid
           ? rgba(hiRgb, 0.6 * k)
           : rgba(lineRgb, (0.12 + (1 - l / LINES) * 0.35) * k);
       ctx.beginPath();
@@ -644,7 +655,7 @@ export function bgField(canvas: HTMLCanvasElement) {
       ctx.stroke();
     }
     for (const p of ribbonPackets) {
-      if (!reduce) p.x += dt * 0.00008 * p.v;
+      if (!reduce) p.x += dt * PACKET_SPEED * p.v;
       if (p.x > 1.05) p.x = -0.05;
       const [x, y] = yAt(p.l, p.x);
       ctx.globalAlpha = Math.min(1, k);
@@ -681,7 +692,7 @@ export function bgField(canvas: HTMLCanvasElement) {
     tmy = e.clientY / Math.max(1, h) - 0.5;
   };
   const onDown = (e: PointerEvent) => {
-    if (e.button !== 0) return;
+    if (!SHOW_STARS || e.button !== 0) return;
     if ((e.target as Element | null)?.closest?.(NO_WARP)) return;
     warp = 1;
     cx = e.clientX;
