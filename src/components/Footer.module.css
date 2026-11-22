@@ -1,0 +1,162 @@
+/* Site footer. */
+
+.footer {
+  padding-block: var(--s-8) var(--s-6);
+}
+
+.top {
+  row-gap: var(--s-7);
+}
+
+.lead {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.statement {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  font-stretch: 108%;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 32ch;
+  color: var(--on-char);
+}
+
+.sub {
+  margin-top: calc(var(--s-3) * -1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--on-char-muted);
+}
+
+.cta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red-bright);
+  text-decoration: none;
+}
+
+.cta span {
+  display: inline-block;
+  transition: transform var(--t-base) var(--ease);
+}
+
+.cta:hover span {
+  transform: translateX(5px);
+}
+
+.col {
+  grid-column: span 2;
+}
+
+.colHead {
+  margin-bottom: var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--char-line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-char-muted);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--fs-sm);
+}
+
+.list {
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--char-line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--on-char-muted);
+}
+
+@media (min-width: 56rem) {
+  .lead {
+    grid-column: 1 / span 6;
+  }
+  .col {
+    grid-column: 8 / span 3;
+  }
+  .col + .col {
+    grid-column: 11 / span 2;
+  }
+}
+
+/* Footer links: no underline; a short red bar slides in and the label steps right */
+.footLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--on-char-muted);
+  text-decoration: none;
+  transition:
+    color var(--t-base) var(--ease),
+    transform var(--t-base) var(--ease);
+}
+
+.footLink::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 2px;
+  background: var(--red-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-base) var(--ease);
+}
+
+.footLink:hover {
+  color: var(--on-char);
+  transform: translateX(0.9rem);
+}
+
+.footLink:hover::before {
+  transform: scaleX(1);
+}
+
+.ext {
+  display: inline;
+  transition: transform var(--t-base) var(--ease);
+}
+
+.footLink:hover .ext {
+  transform: translate(2px, -2px);
+}
+
+.bottom .footLink:hover {
+  transform: none;
+}
+
+.bottom .footLink::before {
+  display: none;
+}
+
+.bottom .footLink:hover {
+  color: var(--red-bright);
+}

@@ -1,0 +1,146 @@
+/* Shared editorial blocks for inner pages */
+.block {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  row-gap: var(--s-5);
+  padding-block: clamp(var(--s-7), 5vw, var(--s-9));
+  border-top: 1px solid var(--line);
+}
+
+.block:first-child {
+  border-top: 0;
+}
+
+.blockHead {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-3);
+}
+
+.blockBody {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.blockTitle {
+  font-size: var(--fs-lg);
+  max-width: 18ch;
+}
+
+@media (min-width: 56rem) {
+  .block {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+  .blockHead {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: calc(var(--header) + var(--s-5));
+    align-self: start;
+  }
+  .blockBody {
+    grid-column: 4 / span 9;
+  }
+}
+
+.grid2,
+.grid3 {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 48rem) {
+  .grid2,
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Cells separated by hairlines rather than boxed cards */
+.tile {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-5) var(--s-5) 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--t-base) var(--ease);
+}
+
+.tile h3 {
+  font-size: var(--fs-md);
+}
+
+.tile p {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.tileNum {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--red-text);
+}
+
+.steps {
+  border-top: 1px solid var(--line-strong);
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--s-1) var(--s-4);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  grid-row: span 2;
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  font-stretch: var(--wider);
+  line-height: 1;
+  color: var(--red-text);
+}
+
+.steps strong {
+  font-weight: 600;
+  font-stretch: 105%;
+  font-size: var(--fs-md);
+}
+
+.steps span {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.note {
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--red);
+  background: var(--red-tint);
+  max-width: 62ch;
+  font-size: var(--fs-sm);
+}
+
+.placeholder {
+  display: inline-block;
+  margin-left: var(--s-2);
+  padding: 0 0.4rem;
+  border: 1px dashed var(--red-text);
+  color: var(--red-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  vertical-align: middle;
+}

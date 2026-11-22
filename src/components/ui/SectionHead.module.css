@@ -1,0 +1,41 @@
+/* Numbered section headings ("01  STORY"). */
+
+.head {
+  row-gap: var(--s-4);
+  margin-bottom: clamp(var(--s-6), 4vw, var(--s-8));
+  align-items: end;
+}
+
+.label {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  max-width: 17ch;
+}
+
+.action {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 56rem) {
+  .label {
+    grid-column: 1 / span 3;
+    padding-top: 0.9em;
+  }
+  .body {
+    grid-column: 4 / span 7;
+  }
+  .action {
+    grid-column: 11 / span 2;
+    justify-self: end;
+  }
+}

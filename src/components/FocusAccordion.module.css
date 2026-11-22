@@ -1,0 +1,244 @@
+/* Focus accordion rows, the glowing + toggle and the opened panel. */
+
+.list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.itemHead {
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.trigger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  padding: var(--s-5) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  transition: color var(--t-base) var(--ease);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  font-stretch: var(--wide);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  transition: translate 450ms var(--ease);
+}
+
+.trigger:hover .title {
+  translate: 10px 0;
+}
+
+.item[data-open] .num {
+  color: var(--red-text);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent; /* the glowing red border comes from .glow-border */
+  border-radius: var(--r);
+  transition:
+    background-color var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease);
+}
+
+.icon svg {
+  transition: rotate 450ms var(--ease);
+}
+
+.item[data-open] .icon svg {
+  rotate: 45deg;
+}
+
+.item[data-open] .icon {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--on-red);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 550ms var(--ease-in-out);
+}
+
+.item[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-5);
+  padding-left: calc(3rem + var(--s-4));
+  color: var(--muted);
+}
+
+.item[data-open] .panelInner {
+  padding-bottom: var(--s-6);
+}
+
+.summary {
+  max-width: 60ch;
+  color: var(--body);
+  font-size: var(--fs-md);
+}
+
+/* ---------- Panel detail ---------- */
+.title {
+  font-size: var(--fs-xl);
+}
+
+.item {
+  scroll-margin-top: calc(var(--header) + var(--s-4));
+}
+
+.detail {
+  display: grid;
+  gap: var(--s-6);
+  width: 100%;
+}
+
+.cols {
+  display: grid;
+  gap: var(--s-6);
+}
+
+@media (min-width: 48rem) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.colTitle {
+  margin-bottom: var(--s-3);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.practice li,
+.learning li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--body);
+}
+
+.practice li::before {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--red-text);
+}
+
+/* Filled red dots for what I'm learning */
+.learning li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  transform: translateY(-1px);
+}
+
+.metaRow {
+  display: grid;
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* Evidence links: bold boxes; red fills in from the left on hover */
+.evidenceBox {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    color var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+}
+
+.evidenceBox::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 450ms var(--ease-in-out);
+}
+
+.evidenceBox:hover {
+  color: var(--on-red);
+  border-color: var(--red);
+}
+
+.evidenceBox:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.evidenceBox svg {
+  transition: transform var(--t-base) var(--ease);
+}
+
+.evidenceBox:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 39.99rem) {
+  .trigger {
+    grid-template-columns: 2rem 1fr auto;
+  }
+  .panelInner {
+    padding-left: 0;
+  }
+}

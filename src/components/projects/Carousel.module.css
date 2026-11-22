@@ -1,0 +1,143 @@
+/* Screenshot carousel. */
+
+.carousel {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.viewport {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  transition: transform 650ms var(--ease-in-out);
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+}
+
+.img {
+  object-fit: contain;
+  background: var(--bg-2);
+}
+
+.placeholder {
+  position: absolute;
+  inset: var(--s-4);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 14px,
+    var(--red-tint) 14px 15px
+  );
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.placeholder svg {
+  color: var(--red-text);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+.caption {
+  display: flex;
+  gap: var(--s-3);
+  align-items: baseline;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--red-text);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-right: var(--s-3);
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  position: relative;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% 3px auto;
+  height: 3px;
+  translate: 0 -50%;
+  background: var(--line-strong);
+  opacity: 0.35;
+  transition:
+    opacity var(--t-base) var(--ease),
+    background-color var(--t-base) var(--ease);
+}
+
+.dot[aria-current]::before {
+  background: var(--red);
+  opacity: 1;
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink);
+  transition:
+    background-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+}
+
+.btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--on-red);
+}
