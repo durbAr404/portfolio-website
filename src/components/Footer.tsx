@@ -8,7 +8,6 @@ import { ArrowUpRight } from "./icons";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
   const elsewhere = [
     site.resume.available && { label: "Resume", href: site.resume.href },
     site.linkedin && { label: "LinkedIn", href: site.linkedin },
@@ -68,23 +67,6 @@ export function Footer() {
         <div className={styles.bottom}>
           <span>
             © {year} {site.name}
-          </span>
-          <span>
-            {/* Designed and built from scratch */}
-            {site.repository && (
-              <>
-                {" · "}
-                <a
-                  href={site.repository}
-                  className={styles.footLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Source
-                </a>
-              </>
-            )}
-            {commit ? ` · ${commit}` : ""}
           </span>
           <a href="#main" className={styles.footLink}>
             Back to top ↑
