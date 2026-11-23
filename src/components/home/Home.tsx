@@ -37,8 +37,8 @@ export const highlights: Highlight[] = [
     line: "Built LLM agents that automate multi-step processes",
   },
   {
-    word: "20+ FLOWS",
-    line: "Designed and shipped 20+ automation workflows in n8n",
+    word: "30+ FLOWS",
+    line: "Designed and shipped 30+ automation workflows in n8n",
   },
   {
     word: "FastAPI",
