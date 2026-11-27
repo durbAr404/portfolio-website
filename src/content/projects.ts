@@ -445,14 +445,14 @@ export const projects: Project[] = [
     glance: {
       context: "This project was developed for speech pathology educators in Health Science Department, La Trobe University",
       role: "Full-stack developer · End-to-end implementation", 
-      status: "Deployed on Vercel",
+      status: "Live on Vercel",
     },
     links: {
-      repo: "https://github.com/durbAr404/phoneme-activity-builder",
+      repo: "https://github.com/durbAr404/phoneme-studio",
       // "View demo" button: when a live demo is ready, put its URL on the
       // line below and uncomment it, then delete the "demo: null" line.
       // demo: "https://your-demo-url.example",
-      demo: null,
+      demo: "https://phoneme-studio.vercel.app",
     },
     gallery: [
       // { file: "screenshot-01", caption: "Dashboard and activity metrics" },
