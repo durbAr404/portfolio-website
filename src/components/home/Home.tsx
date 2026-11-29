@@ -45,7 +45,7 @@ export const highlights: Highlight[] = [
     line: "Built FastAPI backends with auth, user roles and audit logs",
   },
   {
-    word: "56 ENDPOINTS",
+    word: "56 API Endpoints",
     line: "Designed 56 validated, rate-limited REST API endpoints",
   },
   {
