@@ -1,11 +1,11 @@
 /**
  * Root layout: fonts, metadata, the no-flash theme script, header, footer,
- * the Warp jump background and the page-transition controller. Wraps every page.
+ * and the page-transition controller. Wraps every page.
  */
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
-import { BackgroundField, MotionController } from "@/components/Motion";
+import { MotionController } from "@/components/Motion";
 import { Header } from "@/components/Header";
 import { getSiteUrl, site } from "@/content/site";
 import { fontVariables } from "./fonts";
@@ -66,8 +66,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        {/* Fixed Warp jump starfield behind every page */}
-        <BackgroundField />
         <Header />
         <main id="main" className="main" tabIndex={-1}>
           {children}

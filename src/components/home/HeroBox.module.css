@@ -1,0 +1,265 @@
+/* Homepage "Highlights" box: title row, current highlight, and controls. */
+
+.box {
+  grid-column: 1 / -1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--char);
+  color: var(--on-char);
+  /* soft red glow in both themes (the rotating border comes from .glow-border) */
+  box-shadow:
+    0 0 60px -18px rgb(255 74 63 / 0.45),
+    0 24px 60px -32px rgb(0 0 0 / 0.45);
+  touch-action: pan-y;
+}
+
+/* desktop: the box sits in the right-hand columns beside the name */
+@media (min-width: 56rem) {
+  .box {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* ── Title row ─────────────────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--char-line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--on-char);
+}
+
+/* small red marker before the title */
+.title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red-bright);
+}
+
+.count {
+  color: var(--on-char-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Current highlight ─────────────────────────────────────── */
+.slide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* main area: the word, centred both ways */
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: clamp(8.5rem, 12vw, 10.5rem);
+  padding: var(--s-5);
+  text-align: center;
+}
+
+.word {
+  margin: 0;
+  /* sized to fit the longest highlight word in the box at any width */
+  font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.5rem);
+  font-weight: 700;
+  font-stretch: var(--wide);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: var(--on-char);
+}
+
+/* Moving red light: the letters are painted with a wide gradient (white,
+   then a red glow band, then white) that slides across them on a loop. */
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    background: linear-gradient(
+      100deg,
+      var(--on-char) 0%,
+      var(--on-char) 38%,
+      #ffb3ac 44%,
+      var(--red-bright) 50%,
+      #ffb3ac 56%,
+      var(--on-char) 62%,
+      var(--on-char) 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* one pass through the letters, then a short rest, repeating */
+    animation: glow-sweep 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes glow-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  75%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* description strip under the word */
+.line {
+  margin: 0;
+  min-height: 4.6em; /* room for two lines, so the box doesn't jump */
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--char-line);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  text-align: center;
+  color: var(--on-char);
+  opacity: 0.9;
+}
+
+/* gentle fade-in for each new highlight */
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    animation: slide-in 450ms var(--ease) both;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Controls ──────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--char-line);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--char-line);
+  background: transparent;
+  color: var(--on-char);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.arrow:hover {
+  border-color: var(--red-bright);
+  color: var(--red-bright);
+}
+
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+/* the left button uses the same arrow icon, turned around */
+.flip {
+  transform: rotate(180deg);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(236 232 225 / 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    width 0.3s var(--ease),
+    background 0.2s var(--ease);
+}
+
+/* larger invisible tap area around each small dot */
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.dot:hover {
+  background: rgb(236 232 225 / 0.6);
+}
+
+.dot[aria-current="true"] {
+  width: 30px;
+  background: rgb(236 232 225 / 0.22);
+}
+
+/* red bar filling the current dot; reaching the end shows the next highlight */
+.progress {
+  position: absolute;
+  inset: 0;
+  background: var(--red-bright);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress {
+    animation: progress var(--slide) linear forwards;
+  }
+}
+
+/* animations off: the bar is simply full, and the visitor uses the arrows */
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    transform: scaleX(1);
+  }
+}
+
+.progress[data-paused] {
+  animation-play-state: paused;
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
