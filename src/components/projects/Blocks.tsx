@@ -75,19 +75,26 @@ function Block({ block }: { block: ProjectBlock }) {
     case "table":
       return (
         <div className={styles.tableWrap}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${block.columns.length > 2 ? styles.compare : ""}`}>
             <caption>{block.caption}</caption>
             <thead>
               <tr>
-                <th scope="col">{block.columns[0]}</th>
-                <th scope="col">{block.columns[1]}</th>
+                {block.columns.map((col, i) =>
+                  col ? (
+                    <th key={i} scope="col">{col}</th>
+                  ) : (
+                    <td key={i} />
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>
-              {block.rows.map(([a, b]) => (
-                <tr key={a}>
-                  <th scope="row">{a}</th>
-                  <td>{b}</td>
+              {block.rows.map(([label, ...cells]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  {cells.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

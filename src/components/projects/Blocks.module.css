@@ -145,3 +145,32 @@
   font-size: var(--fs-sm);
   color: var(--muted);
 }
+
+
+/* Tables with 3+ columns (e.g. "What changed between versions"):
+   centred cells, equal version columns, and a divider between them. */
+.compare {
+  table-layout: fixed;
+  min-width: 640px; /* on phones the table scrolls sideways instead of squashing */
+}
+
+.compare thead th,
+.compare thead td,
+.compare td {
+  text-align: center;
+  vertical-align: middle;
+  padding-inline: 1rem;
+}
+
+/* First column (the row labels) is narrower; the version columns share the rest equally. */
+.compare thead td:first-child,
+.compare th[scope="row"] {
+  width: 22%;
+  text-align: left;
+}
+
+/* Vertical line between Version 1 and Version 2, in the header and every row. */
+.compare thead th + th,
+.compare td + td {
+  border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}

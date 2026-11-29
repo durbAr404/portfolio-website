@@ -22,8 +22,8 @@ export type ProjectBlock =
   | {
       kind: "table";
       caption: string;
-      columns: [string, string];
-      rows: [string, string][];
+      columns: string[];
+      rows: string[][];
       note?: string;
     }
   | { kind: "stack"; groups: { label: string; items: string[] }[] }

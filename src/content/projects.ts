@@ -418,48 +418,44 @@ export const projects: Project[] = [
       },
     ],
   },
-
-  {
+{
     slug: "phoneme-activity-builder",
     number: "02",
-    title: "Phoneme Activity Builder",
+    title: "Phoneme Studio",
     category: "Full-stack Application · Speech Pathology Education",
     summary:
-      "A full-stack educational application for speech-pathology educators to create interactive phoneme activities, including Wordle-style games and word searches. It combines a React interface, structured REST APIs and database-backed activity management.",
+      "A free, production-style web app for speech pathology educators to build phoneme Wordle and word search games for Australian English. Rebuilt from my individual university project into a Next.js website, a separate FastAPI service and a hosted Postgres database, with security, observability, automated tests and CI.",
     contribution:
-      "End-to-end full-stack development · API design · Database modelling · Testing",
-    stack: ["Next.js", "TypeScript", "Prisma", "SQLite", "Playwright"],
+      "Solo developer · Architecture · Frontend · Backend API · Database design · Security · Testing and CI · Deployment",
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Playwright", "GitHub Actions"],
     schematic: [
-      "Educator in the browser",
-      "Next.js UI · React",
-      "Activity builder",
-      "17 REST API routes",
-      "Zod validation",
-      "Activity generation logic",
-      "Consistent error handling",
-      "Prisma ORM · 9 models",
-      "SQLite",
-      "Docker · Vercel",
+      "Educator or student in the browser",
+      "Next.js 15 on Vercel",
+      "CSP nonce · /api forwarded",
+      "FastAPI on Render",
+      "CSRF · rate limits · roles",
+      "Routers → services → models",
+      "SQLAlchemy · Alembic",
+      "PostgreSQL on Neon · 17 tables",
+      "GitHub Actions CI · CodeQL",
+      "Runs at $0",
     ],
     featured: true,
     glance: {
       context: "This project was developed for speech pathology educators in Health Science Department, La Trobe University",
-      role: "Full-stack developer · End-to-end implementation", 
-      status: "Live on Vercel",
+      role: "Solo full-stack developer · Designed and built both versions",
+      status: "Live · Vercel, Render and Neon",
     },
     links: {
       repo: "https://github.com/durbAr404/phoneme-studio",
-      // "View demo" button: when a live demo is ready, put its URL on the
-      // line below and uncomment it, then delete the "demo: null" line.
-      // demo: "https://your-demo-url.example",
       demo: "https://phoneme-studio.vercel.app",
     },
     gallery: [
-      // { file: "screenshot-01", caption: "Dashboard and activity metrics" },
-      // { file: "screenshot-02", caption: "Building a new activity" },
-      // { file: "screenshot-03", caption: "Wordle-style phoneme puzzle" },
-      // { file: "screenshot-04", caption: "Word search activity" },
-      // { file: "screenshot-05", caption: "Lighthouse or JMeter results" },
+      // { file: "screenshot-01", caption: "Home page" },
+      // { file: "screenshot-02", caption: "Building a phoneme Wordle" },
+      // { file: "screenshot-03", caption: "Word search game" },
+      // { file: "screenshot-04", caption: "Admin demo: System health" },
+      // { file: "screenshot-05", caption: "Developers guide" },
     ],
     sections: [
       {
@@ -469,13 +465,44 @@ export const projects: Project[] = [
           {
             kind: "text",
             paragraphs: [
-              "Phoneme Activity Builder is an educational application that allows speech-pathology educators to create and use two types of interactive phoneme activities: a Wordle-style guessing game and a word search.",
+              "Phoneme Studio turns Australian English words into sound puzzles: a phoneme Wordle and a phoneme word search, written in HCE symbols so students practise hearing the sounds inside words rather than reading the letters.",
+              "Teachers build a game in about a minute and share it as a link, a QR code, a printable worksheet or an offline file. Students play on any device with no account, and everyone gets the same new word each day in the daily challenge.",
+              "It began as my individual university project. Version 1 proved the idea; version 2 is a ground-up rebuild designed to run as a real public service, with a separate API, a hosted database, security, monitoring and tests in CI.",
             ],
           },
           {
-            kind:"note",
-            text:"It is designed as a learning resource and makes no clinical claims. The application has not undergone clinical validation."
-          }
+            kind: "note",
+            text: "It is designed as a learning resource and makes no clinical claims. The application has not undergone clinical validation.",
+          },
+        ],
+      },
+      {
+        id: "comparison",
+        title: "From university project to rebuild",
+        blocks: [
+          {
+            kind: "text",
+            paragraphs: [
+              "Version 1 was a single Next.js app built across assessed assignments. It worked well in a classroom, but it couldn't be shared publicly: SQLite can't handle many people writing at once, there was no safe way to share games without accounts, and its tests ran only by hand. Version 2 keeps what worked, including normalised phoneme storage and offline export, and adds what a public service needs.",
+            ],
+          },
+          {
+            kind: "table",
+            caption: "What changed between versions",
+            columns: ["", "Version 1 (university project)", "Version 2 (rebuild)"],
+            rows: [
+              ["Architecture", "One Next.js app with API routes", "Next.js website + separate FastAPI service + hosted database"],
+              ["Server language", "TypeScript", "Python"],
+              ["Database", "SQLite, Prisma (9 models)", "PostgreSQL on Neon, SQLAlchemy, Alembic (17 tables)"],
+              ["API", "17 REST routes, Zod validation", "57 endpoints (18 public), Pydantic validation, per-route rate limits"],
+              ["Saving and sharing", "Saved in the database; offline HTML export", "Browser-first saving, save codes, immutable share links with QR codes, offline export"],
+              ["Accounts and security", "Input validation; no sign-in", "Server-side sessions, roles, CSRF, CSP, rate limits, lockout, audit log"],
+              ["Observability", "Usage dashboard, metrics API, health check", "Request IDs, JSON logs, p95 latency, Core Web Vitals, admin dashboard"],
+              ["Testing", "4 Playwright tests, JMeter, Lighthouse, run by hand", "46 API tests, unit tests, 57 Playwright tests with axe, run in CI"],
+              ["CI/CD", "None", "GitHub Actions on every push, CodeQL, Dependabot"],
+              ["Hosting", "Docker", "Vercel, Render and Neon, live and public at $0"],
+            ],
+          },
         ],
       },
       {
@@ -485,17 +512,18 @@ export const projects: Project[] = [
           {
             kind: "stack",
             groups: [
-              {
-                label: "Application",
-                items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-              },
-              { label: "Data", items: ["Prisma", "SQLite", "Zod"] },
-              { label: "Delivery", items: ["Docker", "Vercel"] },
-              {
-                label: "Testing",
-                items: ["Playwright", "JMeter", "Lighthouse"],
-              },
+              { label: "Frontend", items: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4"] },
+              { label: "Backend", items: ["Python 3.12", "FastAPI", "Pydantic v2", "Uvicorn"] },
+              { label: "Data", items: ["PostgreSQL 16 (Neon)", "SQLAlchemy 2", "Alembic", "localStorage"] },
+              { label: "Security", items: ["Server-side sessions", "CSRF checks", "Nonce-based CSP", "Rate limits"] },
+              { label: "Observability", items: ["Request IDs", "structlog", "Core Web Vitals", "Vercel Analytics", "Sentry (optional)"] },
+              { label: "Testing", items: ["pytest", "Vitest", "Playwright", "axe"] },
+              { label: "Delivery", items: ["GitHub Actions", "CodeQL", "Dependabot", "Docker", "Vercel", "Render"] },
             ],
+          },
+          {
+            kind: "note",
+            text: "Version 1 used Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma 6 with SQLite, Zod, Docker, Playwright, JMeter and Lighthouse.",
           },
         ],
       },
@@ -506,79 +534,77 @@ export const projects: Project[] = [
           {
             kind: "text",
             paragraphs: [
-              "The application uses a single Next.js codebase for both the user interface and backend API. API requests pass through Zod validation before reaching the application logic and database, while a consistent error-handling structure provides predictable responses to the frontend.",
+              "The browser only ever talks to one address. Next.js serves the pages and forwards anything under /api to FastAPI, so cookies stay first-party and there is no cross-origin setup. Inside the API, routers validate requests, services hold the logic, and models map to Postgres through SQLAlchemy with Alembic migrations.",
             ],
           },
           {
             kind: "architecture",
-            caption: "Request flow: one Next.js app for interface and API",
+            caption: "Version 2: the life of a write request",
             steps: [
-              {
-                label: "Browser",
-                detail: "Educator builds or plays an activity",
-              },
+              { label: "Browser", detail: "Sends POST /api/saves to the site's own address" },
+              { label: "Next.js middleware", detail: "Adds a CSP nonce and security headers, forwards /api" },
+              { label: "Request ID", detail: "FastAPI tags the request and starts a timer" },
+              { label: "CSRF check", detail: "Custom header and allowed Origin, else 403" },
+              { label: "Rate limit", detail: "Per-route limit, else 429" },
+              { label: "Router", detail: "Pydantic validation and role check, else 422 / 403" },
+              { label: "Service", detail: "Business logic" },
+              { label: "PostgreSQL", detail: "SQLAlchemy writes to Neon" },
+              { label: "Response", detail: "Request ID returned; route, status and time recorded" },
+            ],
+          },
+          {
+            kind: "architecture",
+            caption: "Saving without accounts: how a save code moves a workspace",
+            steps: [
+              { label: "Device A", detail: "Uploads its workspace from the browser" },
+              { label: "API", detail: "Stores it with a hash of a private edit token" },
+              { label: "Device A", detail: "Gets a short code; the token never leaves it" },
+              { label: "Device B", detail: "Types the code (15 tries per 15 minutes)" },
+              { label: "Device B", detail: "Restores the save but can't overwrite it" },
+            ],
+          },
+          {
+            kind: "architecture",
+            caption: "From push to production",
+            steps: [
+              { label: "git push to main", detail: "Starts CI and deployments together" },
+              { label: "api job", detail: "Ruff, pytest, migrations apply cleanly" },
+              { label: "web job", detail: "ESLint, type checks, Vitest, production build" },
+              { label: "e2e job", detail: "Playwright + axe, after both pass" },
+              { label: "CodeQL", detail: "Security scan of the code" },
+              { label: "Deploy", detail: "Vercel (website) and Render (API in Docker)" },
+            ],
+          },
+          {
+            kind: "architecture",
+            caption: "For comparison: Version 1 request flow (one Next.js app)",
+            steps: [
+              { label: "Browser", detail: "Educator builds or plays an activity" },
               { label: "Next.js UI", detail: "React components, App Router" },
-              { label: "API routes", detail: "17 REST endpoints" },
+              { label: "API routes", detail: "17 REST routes" },
               { label: "Validation", detail: "Zod schema on every route" },
-              {
-                label: "Application logic",
-                detail: "Activity generation and management",
-              },
-              {
-                label: "Error handling",
-                detail: "Consistent API error responses",
-              },
               { label: "Prisma ORM", detail: "9 models" },
-              { label: "SQLite", detail: "Persistent storage" },
-            ],
-          },
-          {
-            kind: "architecture",
-            caption: "Quality and delivery: how it was checked and shipped",
-            steps: [
-              {
-                label: "End-to-end tests",
-                detail:
-                  "4 Playwright tests: CRUD, activity generation, dashboard metrics",
-              },
-              {
-                label: "Load testing",
-                detail:
-                  "Apache JMeter, staged loads labelled up to 1,000 users",
-              },
-              {
-                label: "Audits",
-                detail: "Lighthouse on the Docker production build",
-              },
-              {
-                label: "Container",
-                detail: "Docker image with an HTTP 200 health check",
-              },
-              { label: "Hosting", detail: "Deployed on Vercel" },
+              { label: "SQLite", detail: "Single database file" },
             ],
           },
           {
             kind: "definitions",
             items: [
               {
-                term: "Interface",
-                detail:
-                  "React components for building activities, playing them and viewing dashboard metrics.",
+                term: "Website",
+                detail: "Next.js 15 on Vercel: pages, a nonce-based Content Security Policy, the /api proxy, a daily cleanup job and analytics.",
               },
               {
-                term: "API contract",
-                detail:
-                  "17 REST routes. Input is validated with Zod at the edge, so application logic only ever sees well-formed data.",
+                term: "API",
+                detail: "FastAPI on Render in Docker: routers, services and models, with sessions, roles, rate limits and metrics.",
               },
               {
-                term: "Domain logic",
-                detail:
-                  "Database-backed generation and management of the two activity types: Wordle-style puzzles and word searches.",
+                term: "Data",
+                detail: "PostgreSQL on Neon with 17 tables and Alembic migrations. Games stay in the browser; the database stores only what must be shared.",
               },
               {
-                term: "Data layer",
-                detail:
-                  "Prisma with 9 models on SQLite — typed queries, one schema file as the source of truth.",
+                term: "Operations",
+                detail: "GitHub Actions CI, CodeQL and Dependabot on every push, plus a scheduled ping that keeps the free API awake.",
               },
             ],
           },
@@ -592,65 +618,77 @@ export const projects: Project[] = [
             kind: "definitions",
             items: [
               {
-                term: "Data model",
-                detail:
-                  "9 Prisma models supporting database-backed activity generation and management.",
+                term: "Security",
+                detail: "Hashed server-side sessions in HttpOnly cookies, server-side role checks, CSRF origin checks, a strict CSP, per-route rate limits, sign-in lockout, hashed IP addresses and an audit log.",
               },
               {
-                term: "API",
-                detail:
-                  "17 REST API routes, each validating its input with Zod and returning errors in a consistent format.",
+                term: "Observability",
+                detail: "Request IDs in headers and structured JSON logs, metrics middleware, stored errors, real-user Core Web Vitals and /health and /ready checks, all feeding an admin System health page.",
               },
               {
-                term: "Containerisation",
-                detail:
-                  "Docker image with a health check that returns HTTP 200.",
+                term: "Daily challenge",
+                detail: "A seeded shuffle picks the same word for everyone each day with no scheduled job, never repeating within a cycle, and works across timezones.",
               },
               {
-                term: "End-to-end tests",
-                detail:
-                  "4 Playwright tests covering CRUD, activity generation and dashboard metrics.",
+                term: "Admin and teacher demos",
+                detail: "A full admin dashboard and teacher accounts are built and tested. On the public site they run as read-only demos: a demo role sees only sample data and every write is refused with 403.",
               },
-              { term: "Hosting", detail: "Deployed on Vercel." },
+              {
+                term: "Privacy and cost",
+                detail: "Anonymous players, 90-day data retention, no paid APIs and free hosting tiers, so the site runs at $0.",
+              },
             ],
           },
         ],
       },
       {
         id: "evaluation",
-        title: "Performance testing",
+        title: "Testing and results",
         blocks: [
           {
             kind: "table",
-            caption: "Apache JMeter: local load test",
-            columns: ["Metric", "Result"],
+            caption: "Version 2: automated checks (run in GitHub Actions on every push)",
+            columns: ["Check", "Result"],
             rows: [
-              ["Load profile", "Staged load profiles; highest configured load labelled up to 1,000 users"],
-              ["Samples", "6,165"],
-              ["Failures (JMeter-reported)", "0%"],
-              ["Average response time", "7,553.54 ms"],
-              ["Test duration", "102.3 s"],
-              ["Throughput", "≈ 60.26 requests/s"],
+              ["API tests (pytest, real Postgres)", "46 passed"],
+              ["Backend coverage (pytest-cov)", "≈ 89%"],
+              ["End-to-end tests (Playwright)", "57 passed, including axe accessibility checks in light and dark themes"],
+              ["Unit tests (Vitest)", "Passing"],
+              ["Lint, formatting and types", "Ruff, ESLint and TypeScript: clean"],
+              ["Migrations", "Rebuilt from scratch on every CI run"],
+              ["Security scan", "CodeQL passing"],
             ],
           },
           {
-            kind:"note",
-            text:"Run against a local build under heavy concurrent load. The result shows the app stayed error-free under that load while response times rose sharply. It is not a claim about production capacity.",
-          },
-          {
             kind: "table",
-            caption: "Lighthouse - Docker production build",
+            caption: "Version 2: Lighthouse, live site, mobile",
             columns: ["Category", "Score"],
             rows: [
-              ["Performance", "90"],
+              ["Performance", "98"],
               ["Accessibility", "100"],
               ["Best Practices", "100"],
               ["SEO", "100"],
             ],
           },
           {
-            kind:"note",
-            text:"Measured against the Docker-based production build, not the live Vercel deployment.",
+            kind: "note",
+            text: "Measured in Chrome DevTools on the live home page in an Incognito window. Performance varies between runs and with the free API's sleep state.",
+          },
+          {
+            kind: "table",
+            caption: "Version 1: Apache JMeter local load test",
+            columns: ["Metric", "Result"],
+            rows: [
+              ["Load profile", "Staged load profiles; highest configured load labelled up to 1,000 users"],
+              ["Samples", "6,165"],
+              ["Failures (JMeter-reported)", "0%"],
+              ["Average response time", "7,553.54 ms"],
+              ["Throughput", "≈ 60.26 requests/s"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "Version 1 results were run against a local Docker build. Its Lighthouse scores on that build were 90, 100, 100 and 100.",
           },
         ],
       },
@@ -661,15 +699,18 @@ export const projects: Project[] = [
           {
             kind: "list",
             items: [
-              "The four Playwright end-to-end tests cover core workflows but do not provide comprehensive test coverage.",
-              "The load test recorded a relatively high average response time, indicating room for backend and application performance optimisation.",
+              "The API runs on a free plan that sleeps when idle; a scheduled ping keeps it usually awake, but the first visit can be slow.",
+              "Admin and teacher accounts are switched off on the public site because it isn't run by an organisation; they are shown as read-only demos.",
+              "Frontend unit tests are few; most frontend behaviour is covered by end-to-end tests.",
+              "Deployments are not gated by CI: Vercel and Render deploy on every push while CI runs alongside.",
+              "Version 2 has not yet been load-tested on the live free-tier hosting.",
             ],
           },
         ],
       },
     ],
   },
-
+  
   {
     slug: "video-object-detection-tracking",
     number: "03",
