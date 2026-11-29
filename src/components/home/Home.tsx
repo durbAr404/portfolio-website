@@ -24,33 +24,37 @@ const d = (n: number) => ({ "--d": n }) as CSSProperties;
 /* underneath describing what was actually done.                        */
 /* ------------------------------------------------------------------ */
 export const highlights: Highlight[] = [
-  {
+    {
     word: "RAG",
     line: "Built a hybrid RAG pipeline with reranking and citations",
   },
   {
-    word: "215+ Docs",
-    line: "215+ university policies searchable in plain English",
+    word: "215+ DOCS",
+    line: "Made 215+ university policies searchable in plain English",
   },
   {
     word: "AI AGENTS",
-    line: "Built LLM agents that automate multi-step processes",
+    line: "Embedded LLM agents in multi-step automation workflows",
   },
   {
     word: "30+ FLOWS",
-    line: "Designed and shipped 30+ automation workflows in n8n",
+    line: "Automated 30+ operational processes with n8n workflows",
   },
   {
     word: "FastAPI",
     line: "Built FastAPI backends with auth, user roles and audit logs",
   },
   {
-    word: "17+ APIS",
-    line: "Designed 17 validated REST API routes for a full-stack app",
+    word: "56 ENDPOINTS",
+    line: "Designed 56 validated, rate-limited REST API endpoints",
   },
   {
-    word: "Next.JS",
-    line: "Built a full-stack web app for educators with Next.js",
+    word: "108 TESTS",
+    line: "Wrote 108 automated tests running in CI on every push",
+  },
+  {
+    word: "FULL-STACK",
+    line: "Built and deployed a live Next.js + FastAPI + Postgres app",
   },
   {
     word: "20+ USERS",
