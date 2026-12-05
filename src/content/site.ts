@@ -31,7 +31,7 @@ export const site = {
   resume: {
     href: "/resume/Sudipta-Biswas-Durbar-Resume.pdf",
     /** Resume buttons open this PDF in a new tab (public/resume/Sudipta-Biswas-Durbar-Resume.pdf). */
-    available: true,
+    available: false,
   },
 
   education: {
