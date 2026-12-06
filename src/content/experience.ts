@@ -184,22 +184,6 @@ export const experience: ExperienceEntry[] = [
     points: [],
   },
   {
-    id: "security",
-    kind: "work",
-    role: "Security Guard",
-    organisation: "Major events",
-    period: "Nov 2025 – Present",
-    summary:
-      "Kept people safe at large public events, where staying alert and composed matters most.",
-    points: [
-      "Monitored entry points and crowds so events ran safely and smoothly",
-      "Stayed alert and composed through long shifts, and responded calmly when situations escalated",
-      "Communicated clearly with event staff, other guards and members of the public",
-      "Followed procedures precisely while using judgement in situations no procedure covers",
-    ],
-  },
-
-  {
     id: "strandbags",
     kind: "work",
     role: "Sales Assistant",
@@ -223,19 +207,6 @@ export const experience: ExperienceEntry[] = [
       "Worked reliably as part of a large team across fast-paced shifts",
     ],
   },
-  {
-    id: "mcdonalds",
-    kind: "work",
-    role: "Crew Member",
-    organisation: "McDonald's",
-    period: "Apr 2024 – Jun 2024",
-    points: [
-      "Took orders and served customers quickly and accurately during peak rushes",
-      "Followed food safety and hygiene procedures consistently",
-      "Communicated constantly with the crew to keep orders moving",
-    ],
-  },
-
   /* ---------- Volunteering ---------- */
   {
     id: "leaders-volunteer",
