@@ -4,6 +4,7 @@
  */
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
 import { MotionController } from "@/components/Motion";
 import { Header } from "@/components/Header";
@@ -73,6 +74,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         {/* Page-transition curtain, scroll reveals and scroll spy */}
         <MotionController />
+        {/* Vercel Web Analytics (page views; only tracks in production) */}
+        <Analytics />
       </body>
     </html>
   );
